@@ -1,0 +1,36 @@
+<app-toolbar [title]="title" [back]="back">
+    <ion-toolbar class="no-heih" *ngIf="!eid" style="    overflow: hidden;
+    max-height: 52px;" color="light">
+        <!-- <ion-title>Title</ion-title> -->
+        <app-filters (selected)="filterChanged($event)"></app-filters>
+
+    </ion-toolbar>
+</app-toolbar>
+<ion-content color="body">
+    <app-item-loading cols="6" *ngIf="loading"></app-item-loading>
+    <app-internet-connection *ngIf="error"></app-internet-connection>
+    <ion-grid fixed *ngIf="!loading && !error  && products">
+        <ion-row *ngIf="products.length">
+            <ion-col size="6" *ngFor="let item of products">
+                <app-single-product [product]="item" (clicked)="openProductDetails($event)"></app-single-product>
+            </ion-col>
+        </ion-row>
+        <ion-row *ngIf="!products.length">
+            <ion-col size="12">
+                <app-no-data></app-no-data>
+            </ion-col>
+        </ion-row>
+    </ion-grid>
+    <ion-infinite-scroll threshold="100px" (ionInfinite)="loadData($event)" dir="ltr">
+        <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="تحميل المزيد">
+        </ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+    <!-- <ion-grid fixed>
+        <ion-row>
+            <ion-col size="6" *ngFor="let item of [1,1,1,1,1,1,1,1]">
+                <app-single-product></app-single-product>
+            </ion-col>
+        </ion-row>
+    </ion-grid> -->
+
+</ion-content>

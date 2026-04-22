@@ -1,0 +1,43 @@
+<app-toolbar title="المساعدة"></app-toolbar>
+
+<ion-content color="body">
+    <div class="ion-padding custom-skeleton" *ngIf="loading">
+        <ion-skeleton-text animated style="width: 100%;height: 90px;"></ion-skeleton-text>
+        <ion-skeleton-text animated style="width: 100%;height: 90px;"></ion-skeleton-text>
+        <ion-skeleton-text animated style="width: 100%;height: 90px;"></ion-skeleton-text>
+        <ion-skeleton-text animated style="width: 100%;height: 90px;"></ion-skeleton-text>
+        <ion-skeleton-text animated style="width: 100%;height: 90px;"></ion-skeleton-text>
+
+        <!-- <ion-skeleton-text animated style="width: 100%;height: 302px;"></ion-skeleton-text> -->
+        <!-- <ion-skeleton-text animated style="width: 70%"></ion-skeleton-text>
+    <ion-skeleton-text animated style="width: 60%"></ion-skeleton-text> -->
+    </div>
+    <div *ngFor="let item of help" class="ion-padding">
+        <div style="background-color: #FFF;padding: 10px;">
+            <ion-button expand="full" fill="clear" color="dark" class="ion-no-padding" style="text-align: right;" (click)="expandItem(item)">
+                <ion-grid no-padding>
+                    <ion-row>
+                        <ion-col size="11" style="font-size: 1rem;">
+                            <strong>
+                                {{item.title}} 
+                            </strong>
+                        </ion-col>
+                        <ion-col size="1" style="text-align:end;">
+                            <ion-icon name="chevron-down-outline" style="font-weight: bold;" *ngIf="!item.expanded"></ion-icon>
+                            <ion-icon name="chevron-up-outline" style="font-weight: bold;" *ngIf="item.expanded"></ion-icon>
+
+                        </ion-col>
+                    </ion-row>
+                </ion-grid>
+
+            </ion-button>
+            <app-expandable expandHeight="250px" [expanded]="item.expanded">
+                <p style="font-size: 0.85rem;text-align: justify;line-height: 2;" [innerHTML]="item.content">
+
+                </p>
+            </app-expandable>
+        </div>
+    </div>
+
+
+</ion-content>

@@ -1,0 +1,33 @@
+.image-background {
+    height: 100%;
+    width: 100%;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    border-radius: 5px;
+}
+
+ion-button {
+    height: 9rem;
+    --padding-end: 0px!important;
+    --padding-start: 0px!important;
+    position: relative;
+    border-width: 0px !important;
+    --border-width: 0px;
+    border-radius: 5px;
+    span {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #FFF;
+        position: absolute;
+        background-color: #000;
+        left: 0px;
+        right: 0px;
+        text-align: center;
+        height: 32px;
+        font-weight: bold;
+        bottom: 12px;
+        padding-bottom: 5px;
+    }
+}

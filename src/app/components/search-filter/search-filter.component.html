@@ -1,0 +1,67 @@
+<ion-header>
+    <ion-toolbar color="gold">
+        <ion-buttons slot="start">
+            <ion-button>
+                <ion-icon slot="start" name="filter"></ion-icon>
+
+            </ion-button>
+        </ion-buttons>
+        <ion-title *ngIf="type==='main'">التصنيف الرئيسي </ion-title>
+        <ion-title *ngIf="type==='sub'">التصنيف الفرعي </ion-title>
+        <ion-title *ngIf="type==='product'">تصنيف المنتج </ion-title>
+        <ion-title *ngIf="type==='sort'">ترتيب بحسب </ion-title>
+
+        <ion-buttons slot="end">
+            <ion-button (click)="close()">
+                <ion-icon slot="start" name="close-circle" color="secondary"></ion-icon>
+            </ion-button>
+        </ion-buttons>
+    </ion-toolbar>
+</ion-header>
+<ion-content>
+    <div class="ion-padding" style="text-align: center;" *ngIf="loading">
+        <ion-spinner name="lines"></ion-spinner>
+    </div>
+
+    <div class="ion-padding" style="text-align: center;" *ngIf="!loading && !error && !cats.length">
+        <app-no-data></app-no-data>
+    </div>
+    <ion-list>
+
+
+        <!-- <ion-item>
+            <ion-label>Checkbox</ion-label>
+            <ion-checkbox color="secondary" slot="start"></ion-checkbox>
+        </ion-item> -->
+        <ion-radio-group [(ngModel)]="selectedCat" *ngIf="!loading && !error && cats.length">
+            <ion-list-header>
+                <ion-label *ngIf="type === 'main'">حدد تصنيف رئيسي </ion-label>
+                <ion-label *ngIf="type === 'sub'">حدد تصنيف فرعي </ion-label>
+                <ion-label *ngIf="type === 'product'">حدد تصنيف المنتج </ion-label>
+                <ion-label *ngIf="type === 'sort'">حدد نوع الترتيب </ion-label>
+            </ion-list-header>
+
+            <ion-item>
+                <ion-label *ngIf="type!=='sort'">الكل</ion-label>
+                <ion-label *ngIf="type==='sort'">بدون ترتيب</ion-label>
+                <ion-radio slot="start" value="all" checked></ion-radio>
+            </ion-item>
+
+            <ion-item *ngFor="let cat of cats">
+                <ion-label>{{cat.title}}</ion-label>
+                <ion-radio slot="start" [value]="cat"></ion-radio>
+            </ion-item>
+
+
+        </ion-radio-group>
+    </ion-list>
+
+</ion-content>
+<ion-footer color="primary">
+    <ion-toolbar color="secondary">
+        <ion-button expand="full" size="large" fill="solid" color="secondary" (click)="selectedItem()">
+            <strong>تحديد</strong>
+        </ion-button>
+
+    </ion-toolbar>
+</ion-footer>

@@ -1,0 +1,21 @@
+{
+    "android": {
+        "debug": {
+            "keystore": "gh.keystore",
+            "storePassword": "123456",
+            "alias": "gh",
+            "password": "123456",
+            "keystoreType": ""
+
+        },
+        "release": {
+            "keystore": "gh.keystore",
+            "storePassword": "123456",
+            "alias": "gh",
+            "password": "123456",
+            "keystoreType": ""
+
+        }
+    }
+
+}

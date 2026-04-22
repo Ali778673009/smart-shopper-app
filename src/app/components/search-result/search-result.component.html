@@ -1,0 +1,36 @@
+<ion-header>
+    <ion-toolbar>
+        <ion-buttons slot="start">
+            <ion-button>
+                <ion-icon slot="start" name="search"></ion-icon>
+            </ion-button>
+        </ion-buttons>
+        <ion-buttons slot="end">
+            <ion-button (click)="close()">
+                <ion-icon slot="start" name="close"></ion-icon>
+            </ion-button>
+        </ion-buttons>
+        <ion-title>نتائج البحث</ion-title>
+    </ion-toolbar>
+</ion-header>
+<ion-content>
+    <app-item-loading cols="6" *ngIf="loading"></app-item-loading>
+    <app-internet-connection *ngIf="error"></app-internet-connection>
+
+    <ion-grid fixed *ngIf="!loading && !error  && results">
+        <ion-row *ngIf="results.length">
+            <ion-col size="6" *ngFor="let item of results">
+                <app-single-product [product]="item" (clicked)="openProductDetails($event)"></app-single-product>
+            </ion-col>
+        </ion-row>
+        <ion-row *ngIf="!results.length">
+            <ion-col size="12">
+                <app-no-data></app-no-data>
+            </ion-col>
+        </ion-row>
+    </ion-grid>
+    <ion-infinite-scroll threshold="100px" (ionInfinite)="loadData($event)" dir="ltr">
+        <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="">
+        </ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+</ion-content>

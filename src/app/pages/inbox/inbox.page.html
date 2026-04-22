@@ -1,0 +1,27 @@
+<app-toolbar title="البريد"></app-toolbar>
+
+<ion-content>
+    <ion-list *ngIf="messages.length">
+        <ion-item lines="none" [color]="i%2===0?'light':''" *ngFor="let item of messages;let i = index">
+            <ion-thumbnail slot="start">
+                <img src="assets/imgs/email.png">
+            </ion-thumbnail>
+            <ion-label>
+                <h2>{{item.title}}</h2>
+                <span *ngIf="item.created_at">
+                <ion-icon name="time"></ion-icon>
+                {{item.created_at | date:'short'}}</span>
+                <p>
+                    {{item.msg}}
+                </p>
+                <div style="text-align: end;">
+                    <ion-button fill="outline" color="secondary" (click)="inboxDetails(item)">
+                        المزيد
+                    </ion-button>
+                </div>
+            </ion-label>
+        </ion-item>
+
+    </ion-list>
+
+</ion-content>

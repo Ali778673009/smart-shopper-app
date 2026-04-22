@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "167370663902",
+    "firebase_url": "https://gh-talent.firebaseio.com",
+    "project_id": "gh-talent",
+    "storage_bucket": "gh-talent.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:167370663902:android:39a9224f0f33136dc9df4f",
+        "android_client_info": {
+          "package_name": "com.italent.gh"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "167370663902-b1lo9ea3iu8ufbac79a7ro3ckoin4u8l.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDuOYp7FwVTpC_pBug-TjlS6l-4dDWRKAg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "167370663902-b1lo9ea3iu8ufbac79a7ro3ckoin4u8l.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

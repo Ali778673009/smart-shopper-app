@@ -1,0 +1,45 @@
+.counter-container {
+    display: flex;
+    flex-direction: row;
+    ion-button {
+        // padding: 5px;
+        width: 30px;
+        height: 30px;
+    }
+    ion-input {
+        margin-inline-start: 1rem;
+        margin-inline-end: 1rem;
+    }
+}
+
+h2,
+.delete {
+    font-weight: bold;
+}
+
+.total-price {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    left: 15px;
+    top: 10px;
+    width: 50px;
+    height: 50px;
+    background-color: var(--ion-color-gold);
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 0.7rem;
+    flex-direction: column;
+    line-height: 1;
+}
+
+ion-label {
+    line-height: 2;
+    p {
+        color: var(--ion-color-danger) !important;
+        // display: none;
+        line-height: 2;
+        font-weight: bold;
+    }
+}

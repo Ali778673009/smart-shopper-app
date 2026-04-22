@@ -1,0 +1,26 @@
+<ion-item class="ion-no-padding" *ngIf="listed">
+    <ion-button expand="full" *ngIf="order.status==1" fill="outline" shape="round" color="secondary" class="button-cliked" (click)="cancelTheOrder()">إلغاء الطلب</ion-button>
+    <ion-button expand="full" *ngIf="order.status==4" fill="fill" shape="round" color="secondary" class="button-cliked" (click)="reorder(order)">تكرار الطلب</ion-button>
+    <span class="flag {{'stat' + order.status}}">
+      {{order_statues['status'+order.status].text}}
+    </span>
+    <ion-grid no-padding>
+        <ion-row>
+            <ion-col size="4" (click)="showDetailsEvent()">
+                <div class="image-container" [ngStyle]="{'background-image' : 'url(assets/imgs/icon-menu4.png)'}">
+                    <!-- <img src="assets/imgs/product-view.png" alt=""> -->
+                </div>
+            </ion-col>
+            <ion-col size="8">
+                <ion-label>
+                    <h2>طلب رقم {{order.reference_no}} </h2>
+                    <p>تاريخ الطلب : {{order.created_at | date:'y-M-d'}}</p>
+                </ion-label>
+                <ion-label color="danger">YR <strong>{{order.grand_total}}</strong></ion-label>
+
+                <br>
+            </ion-col>
+        </ion-row>
+    </ion-grid>
+
+</ion-item>

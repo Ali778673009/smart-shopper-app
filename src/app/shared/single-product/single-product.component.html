@@ -1,0 +1,32 @@
+<div class="d-flex">
+    <ion-button fill="clear" *ngIf="!(in_fav | async)?.length" color="medium" (click)="addToFav()" class="ion-no-padding fav" style="width: 30px;">
+        <!-- <ion-icon slot="icon-only" name="heart-outline"></ion-icon>
+         -->
+        <app-icon name="heart" [no_margin]="true"></app-icon>
+    </ion-button>
+    <ion-button fill="clear" *ngIf="(in_fav | async)?.length" color="danger" (click)="removeFromFav()" class="ion-no-padding fav" style="width: 30px;">
+        <!-- <ion-icon slot="icon-only" name="heart"></ion-icon> -->
+        <app-icon name="heart-ok" [no_margin]="true"></app-icon>
+    </ion-button>
+    <ion-badge color="danger" *ngIf="product.discount">تخفيض {{100 - (product.price / product.discount_price * 100) | roundNumber}}%</ion-badge>
+
+
+    <div class="image-container" [ngStyle]="{'background-image' : 'url('+imageUrl+')'}" (click)="onClick()">
+
+    </div>
+
+    <h2 (click)="onClick()">{{product.title}}</h2>
+    <h1 (click)="onClick()" class="ion-no-margin price">YR {{product.price}} <sub>YR {{product.discount_price}}</sub></h1>
+
+    <ion-grid fixed>
+        <ion-row>
+            <ion-col size="10" offset="1">
+
+                <ion-button *ngIf="!(in_cart | async)?.length" color="gold" shape="round" expand="full" fill="solid" (click)="addToCart(product.id)">إضافة للسلة</ion-button>
+                <ion-button *ngIf="(in_cart | async)?.length" color="danger" shape="round" expand="full" fill="outline" (click)="removeFromCart(product.id)"> حذف من السلة</ion-button>
+            </ion-col>
+
+        </ion-row>
+    </ion-grid>
+
+</div>

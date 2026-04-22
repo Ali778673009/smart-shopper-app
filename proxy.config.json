@@ -1,0 +1,9 @@
+{
+    "/api": {
+        "target": "https://smartcustomer.store",
+        "secure": false,
+        "logLevel": "debug",
+        "changeOrigin": "true",
+        "pathRewrite": { "^/api": "" }
+    }
+}

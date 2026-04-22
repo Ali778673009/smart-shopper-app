@@ -1,0 +1,21 @@
+<ion-footer *ngIf="ads">
+    <ion-skeleton-text animated style="width: 100%;height: 90px;" *ngIf="!ads.length"></ion-skeleton-text>
+    <!-- <img src="../../assets/imgs/adv.png" alt=""> -->
+    <ion-slides mode="ios" pager="ios" scrollbar="ios" [options]="slideOptsOne" #slideWithNav (ionSlideDidChange)="SlideDidChange(sliderOne,slideWithNav)">
+        <ion-slide *ngFor="let item of ads">
+            <img [src]="item.image" alt="">
+            <!-- <ion-item class="ion-no-margin" style="width: 100%;margin-top: 20px; margin-bottom: 20px;" lines="none">
+                <ion-thumbnail slot="start" style="height: 100%;">
+                    <img [src]="item.image">
+                </ion-thumbnail>
+                <ion-label>
+                    <h2>
+                        {{item.title}}
+                    </h2>
+                    <p>{{item.text}}</p>
+                </ion-label>
+
+            </ion-item> -->
+        </ion-slide>
+    </ion-slides>
+</ion-footer>

@@ -1,0 +1,50 @@
+.image-container {
+    border: 1px solid #CCC;
+    border-radius: 4px;
+    height: 80px;
+    width: auto;
+    background-repeat: no-repeat;
+    background-size: 70px;
+    background-position: center center;
+}
+
+.button-cliked {
+    position: absolute;
+    bottom: 20px;
+    left: 10px;
+    font-weight: bold;
+}
+
+.flag {
+    font-weight: bold;
+    display: flex;
+    padding: 10px;
+    background-color: red;
+    position: absolute;
+    top: -10px;
+    left: 25px;
+}
+
+h2 {
+    font-weight: bold;
+}
+
+.stat1 {
+    background-color: #f9dd89;
+    color: black;
+}
+
+.stat2 {
+    background-color: #2e3c49;
+    color: #FFF;
+}
+
+.stat3 {
+    background-color: #000;
+    color: #FFF;
+}
+
+.stat4 {
+    background-color: #2dcc70;
+    color: #FFF;
+}

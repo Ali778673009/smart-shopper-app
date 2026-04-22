@@ -1,0 +1,18 @@
+<app-toolbar title="المقترحات"></app-toolbar>
+
+<ion-content>
+    <div class="ion-padding image-container">
+        <img src="../../../assets/imgs/sent-mail.png" alt="">
+    </div>
+    <div class="ion-padding">
+        <form [formGroup]="sugessForm" (ngSubmit)="submit(sugessForm.value)">
+            <div class="input-container">
+                <ion-input type="text" formControlName="title" placeholder="عنوان المقترح او الشكوى"></ion-input>
+            </div>
+            <div class="input-container">
+                <ion-textarea formControlName="msg" placeholder="محتوى الرسالة"></ion-textarea>
+            </div>
+            <ion-button type='submit' expand="full" fill="solid" size="large" color="secondary">إرسال</ion-button>
+        </form>
+    </div>
+</ion-content>

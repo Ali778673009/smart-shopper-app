@@ -1,0 +1,69 @@
+<app-toolbar title="تطوير شركة اي تالينت"></app-toolbar>
+
+
+
+
+<ion-content>
+
+    <div class="ion-align-center" *ngIf="about">
+        <img class="logo" [src]="about.logo" alt="">
+        <div [innerHTML]="about.description">
+            <!-- <h2>تطوير شركة</h2>
+            <h2>اي تالنت للبرمجيات والتسويق</h2>
+            <h3>2020</h3> -->
+        </div>
+    </div>
+
+
+
+    <h1>تواصل معنا</h1>
+    <ion-grid fixed *ngIf="about">
+        <ion-row class="inf-div">
+            <ion-col size="4">
+                <div style="text-align: center;">
+                    <a [href]="about.instegram">
+                        <img src="assets/italent/Asset 3‭.‬png" alt="">
+                    </a>
+                </div>
+                <div style="text-align: center;">
+                    <a [href]="about.twitter">
+                        <img src="assets/italent/Asset 4‭.‬png" alt="">
+                    </a>
+                </div>
+                <div style="text-align: center;">
+                    <a [href]="about.facebook">
+                        <img src="assets/italent/Asset 5‭.‬png" alt="">
+                    </a>
+                </div>
+            </ion-col>
+            <ion-col size="8" dir="ltr" *ngIf="about">
+                <br>
+                <div>
+                    <ion-label class="ion-no-padding">
+                        <ion-icon slot="start" name="call"></ion-icon>
+                        <span>{{ about.mobile }}</span>
+                    </ion-label>
+                </div>
+                <div>
+
+                    <ion-label class="ion-no-padding">
+                        <ion-icon slot="start" name="logo-whatsapp"></ion-icon>
+                        <span>{{ about.whatsapp }}</span>
+                    </ion-label>
+                </div>
+                <div>
+                    <ion-label class="ion-no-padding">
+                        <ion-icon slot="start" name="mail-open"></ion-icon>
+                        <span>{{ about.email }}</span>
+                    </ion-label>
+                </div>
+                <div>
+                    <ion-label class="ion-no-padding">
+                        <ion-icon slot="start" name="map"></ion-icon>
+                        <span>{{ about.address }}</span>
+                    </ion-label>
+                </div>
+            </ion-col>
+        </ion-row>
+    </ion-grid>
+</ion-content>

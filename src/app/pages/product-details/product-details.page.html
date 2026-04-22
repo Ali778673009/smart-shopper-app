@@ -1,0 +1,53 @@
+<app-toolbar [title]="product.title" [close]="true" [cart]="false" [share]="true" [fav]="true" [product]="product">
+</app-toolbar>
+
+
+<ion-content color="body">
+
+    <div style="padding-top: 10px;">
+
+        <ion-img [src]="product.image" style="width: 50%;margin:0px auto"></ion-img>
+    </div>
+
+    <div class="ion-padding">
+        <h1>{{product.title}}</h1>
+        <p>{{product.text}}</p>
+        <h2>YR {{product.price}} <sub>YR {{product.discount_price}}</sub></h2>
+    </div>
+
+    <ion-item-divider *ngIf="!(in_cart | async)?.length">
+        <ion-label>حدد الكمية</ion-label>
+    </ion-item-divider>
+    <ion-item *ngIf="!(in_cart | async)?.length">
+
+        <ion-grid no-padding>
+            <ion-row>
+                <ion-col size="12">
+                    <div class="counter-container">
+                        <ion-button expand="full" fill="solid" class="ion-no-padding" shape="round" color="secondary" (click)="addQt()">
+                            <ion-icon name="add"></ion-icon>
+                        </ion-button>
+                        <div class="ion-center" style="width: 90px;">
+                            <input type="text" [value]="qt" style="width: 100%;text-align: center;font-weight: bold;border-width:0px!important" />
+                        </div>
+                        <!-- <ion-input type=" number " placeholder="Awesome Input " style="width: 100%; "></ion-input> -->
+                        <ion-button expand="full" fill="solid" shape="round" color="secondary" class="ion-no-padding" (click)="removeQt()">
+                            <ion-icon name="remove"></ion-icon>
+                        </ion-button>
+                    </div>
+                </ion-col>
+
+            </ion-row>
+        </ion-grid>
+    </ion-item>
+
+    <div class="ion-padding">
+        <ion-button (click)="addToCart()" fill="solid" size="large" expand="full" color="secondary" *ngIf="!(in_cart | async)?.length">
+            إضافة الى سلة المشتريات
+        </ion-button>
+        <ion-button fill="outline" (click)="removeFormCart()" shape="round" size="large" expand="full" color="secondary" *ngIf="(in_cart | async)?.length">
+            حذف من السلة
+        </ion-button>
+    </div>
+
+</ion-content>

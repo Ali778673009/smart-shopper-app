@@ -1,0 +1,67 @@
+<ion-app>
+    <ion-split-pane contentId="main-content">
+        <ion-menu contentId="main-content" type="overlay">
+            <ion-header>
+                <ion-toolbar>
+                    <div class="toolbar-bc">
+
+                    </div>
+                </ion-toolbar>
+                <ion-toolbar class="auth-toolbar" [color]="(userLogedIn | async)?'secondary' : 'light'">
+                    <ion-grid fixed>
+                        <ion-row *ngIf="!(userLogedIn | async)">
+                            <ion-col size="6">
+                                <ion-button expand="full" fill="clear" color="dark" (click)="loginPage()">تسجيل الدخول</ion-button>
+
+                            </ion-col>
+                            <ion-col size="6">
+                                <ion-button expand="full" fill="clear" color="dark" (click)="registerPage()">مستخدم جديد</ion-button>
+                            </ion-col>
+                        </ion-row>
+                        <!-- <ion-row *ngIf="(userLogedIn | async)">
+                            <ion-col size="12" color="primary">
+                                <ion-button expand="full" fill="outline">Outline + Full</ion-button>
+                            </ion-col>
+                        </ion-row> -->
+                        <ion-button color="light" expand="full" fill="clear" [routerLink]="['account']" *ngIf="(userLogedIn | async)">
+                            <ion-icon slot="start" name="person"></ion-icon>
+                            {{username}}
+                        </ion-button>
+                        <!-- <ion-item href="home" color="secondary">
+                            <ion-icon name="add" slot="start"></ion-icon>
+                            <ion-label>{{username}}</ion-label>
+                        </ion-item> -->
+                    </ion-grid>
+                    <!-- <ion-buttons slot="start">
+                    </ion-buttons>
+                    <ion-buttons slot="end">
+                    </ion-buttons> -->
+
+                </ion-toolbar>
+            </ion-header>
+            <ion-content class="ion-no-padding body">
+
+
+                <ion-list id="labels-list" class="ion-no-padding" style="padding:0px">
+
+
+                    <ion-item [routerLink]="page.url" lines="none" menu-list class="menu-icon" style="border-radius: 0px;" *ngFor="let page of appPages" [color]="'/'+page.url === currentUrl ?'secondary' : ''">
+                        <!-- <ion-icon slot="start" ios="home-outline" [md]="page.icon" color="gold"></ion-icon> -->
+                        <app-icon [name]="page.icon"></app-icon>
+                        <ion-label>{{page.title}}</ion-label>
+                    </ion-item>
+                    <ion-item lines="none" menu-list class="menu-icon" style="border-radius: 0px;" (click)="share()">
+                        <!-- <ion-icon slot="start" ios="home-outline" [md]="page.icon" color="gold"></ion-icon> -->
+                        <app-icon [name]="'share'"></app-icon>
+                        <ion-label>مشاركة التطبيق</ion-label>
+                    </ion-item>
+
+
+
+
+                </ion-list>
+            </ion-content>
+        </ion-menu>
+        <ion-router-outlet id="main-content"></ion-router-outlet>
+    </ion-split-pane>
+</ion-app>

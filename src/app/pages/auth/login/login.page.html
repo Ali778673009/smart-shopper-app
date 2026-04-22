@@ -1,0 +1,59 @@
+<ion-header class="header-background">
+
+    <ion-toolbar color="header">
+        <div>
+            <ion-back-button></ion-back-button>
+            <ion-buttons slot="end">
+                <ion-button (click)="close()">
+                    <ion-icon slot="start" name="close"></ion-icon>
+
+                </ion-button>
+            </ion-buttons>
+
+        </div>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content color="body">
+    <form [formGroup]="loginForm" (ngSubmit)="login(loginForm.value)" autocomplete="off">
+        <div class="ion-padding">
+            <h2 class="ion-no-margin">تسجيل الدخول</h2>
+
+            <div class="form-group">
+                <div class="icon-wraper">
+                    <ion-icon name="person-circle-outline" color="gold"></ion-icon>
+                </div>
+                <div>
+                    <ion-input autocomplete="off" formControlName="username" type="text" placeholder="رقم الهاتف"></ion-input>
+                </div>
+            </div>
+
+
+
+
+
+
+            <div class="form-group">
+                <div class="icon-wraper">
+                    <ion-icon name="lock-closed-outline" color="gold"></ion-icon>
+                    <!-- <ion-icon name="lock-closed-outline"></ion-icon> -->
+                </div>
+                <div>
+                    <ion-input formControlName="password" type="password" placeholder="كلمة المرور"></ion-input>
+                </div>
+            </div>
+
+
+
+
+            <ion-button type="button" fill="clear" size="large" expand="full" color="secondary" style="margin-top: 30px;">
+                نسيت كلمة المرور
+            </ion-button>
+            <ion-button type="submit" fill="solid" size="large" expand="full" color="secondary" style="margin-top: 30px;">
+                دخول
+            </ion-button>
+        </div>
+
+
+    </form>
+</ion-content>

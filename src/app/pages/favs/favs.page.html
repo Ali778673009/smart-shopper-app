@@ -1,0 +1,16 @@
+<app-toolbar title="المفضلة" [cart]="false"></app-toolbar>
+
+<ion-content color="body">
+    <br>
+    <app-no-data *ngIf="!(favs$ | async)?.length"></app-no-data>
+    <ion-list lines="none" class="ion-no-padding" *ngIf="(favs$ | async)?.length">
+        <app-fav-item [product]="fav.data" *ngFor="let fav of (favs$ | async)">
+
+        </app-fav-item>
+    </ion-list>
+
+
+
+
+</ion-content>
+<app-footer></app-footer>

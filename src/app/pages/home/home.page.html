@@ -1,0 +1,27 @@
+<app-toolbar>
+    <!-- <ion-toolbar color="header" class="search-header">
+        <ion-buttons slot="end">
+            <ion-button (click)="openSearchAdvance()" color="danger">
+                <ion-icon slot="start" name="filter"></ion-icon>
+                خيارات البحث
+            </ion-button>
+        </ion-buttons>
+        <ion-searchbar placeholder="إبحث" value=""></ion-searchbar>
+    </ion-toolbar> -->
+</app-toolbar>
+
+
+<ion-content color="body">
+    <app-item-loading cols="6" *ngIf="loading"></app-item-loading>
+    <app-internet-connection *ngIf="error"></app-internet-connection>
+    <ion-grid fixed *ngIf="!loading && !error">
+        <ion-row>
+            <ion-col size="6" *ngFor="let item of cats.data">
+                <app-product [src]="item.image" [title]="item.title" [id]="item.id" (clicked)="goToSubSection($event , item)"></app-product>
+            </ion-col>
+        </ion-row>
+    </ion-grid>
+
+
+</ion-content>
+<app-footer> </app-footer>

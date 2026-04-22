@@ -1,0 +1,16 @@
+<app-toolbar [title]="title" [back]="back"></app-toolbar>
+
+<ion-content color="body">
+    <div class="ion-padding custom-skeleton" *ngIf="loading">
+        <ion-skeleton-text animated style="width: 60%;height: 30px;"></ion-skeleton-text>
+
+        <ion-skeleton-text animated style="width: 100%;height: 302px;"></ion-skeleton-text>
+        <!-- <ion-skeleton-text animated style="width: 70%"></ion-skeleton-text>
+        <ion-skeleton-text animated style="width: 60%"></ion-skeleton-text> -->
+    </div>
+    <app-internet-connection *ngIf="error"></app-internet-connection>
+    <div class="ion-padding" *ngFor="let term of terms">
+        <h1>{{term.title}}</h1>
+        <p [innerHTML]="term.content"></p>
+    </div>
+</ion-content>

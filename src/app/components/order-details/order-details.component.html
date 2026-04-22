@@ -1,0 +1,42 @@
+<ion-header>
+    <ion-toolbar>
+        <ion-buttons slot="start">
+            <ion-button>
+
+                <ion-icon slot="start" name="albums-outline"></ion-icon>
+
+            </ion-button>
+        </ion-buttons>
+        <ion-title>رقم الطلب : {{order.reference_no}}</ion-title>
+        <ion-buttons slot="end">
+            <ion-button (click)="close()">
+                <ion-icon slot="start" name="close"></ion-icon>
+            </ion-button>
+        </ion-buttons>
+    </ion-toolbar>
+</ion-header>
+<ion-content>
+
+    <ion-list>
+        <ion-item *ngFor="let item of order.productOrders">
+            <ion-label>
+                <h2>
+                    <strong>
+                  {{item.product_name}}
+                  </strong>
+                </h2>
+                <p>
+                    عدد : {{item.quantity}}
+                </p>
+                <p>
+                    السعر : {{item.price}}
+                </p>
+                <p>
+                    <strong>
+                    الاجمالي : {{item.total_price}}
+                  </strong>
+                </p>
+            </ion-label>
+        </ion-item>
+    </ion-list>
+</ion-content>

@@ -1,0 +1,52 @@
+.d-flex {
+    display: flex;
+    flex-direction: column;
+    background-color: #FFF;
+    padding-top: 10px;
+    // border: 1px solid #CCC;
+}
+
+.image-container {
+    height: 120px;
+    width: 100%;
+    background-size: auto 100%;
+    background-clip: content-box;
+    background-repeat: no-repeat;
+    background-origin: content-box;
+    background-position: center;
+    ;
+}
+
+h2 {
+    font-weight: lighter;
+    font-size: 0.8rem;
+    // text-align: center;
+    padding-inline-start: 1rem;
+    padding-inline-end: 1rem;
+    font-weight: lighter;
+    height: 32px;
+    overflow: hidden;
+}
+
+h1 {
+    font-size: 1rem;
+    padding-inline-start: 1rem;
+    padding-inline-end: 1rem;
+    font-weight: bold;
+    sub {
+        color: red !important;
+        text-decoration: line-through !important;
+    }
+}
+
+.fav {
+    position: absolute;
+    left: 10px;
+    top: 5px;
+}
+
+ion-badge {
+    position: absolute;
+    top: 10px;
+    right: 5px;
+}

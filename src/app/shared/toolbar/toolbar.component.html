@@ -1,0 +1,47 @@
+<ion-header>
+    <ion-toolbar color="header" class="prim-toolbar">
+        <ion-buttons slot="start">
+            <ion-menu-button color="dark" *ngIf="!back && !close"></ion-menu-button>
+            <ion-button (click)="closeModal()" *ngIf="close">
+                <ion-icon slot="icon-only" name="close"></ion-icon>
+            </ion-button>
+            <ion-back-button [defaultHref]="back" *ngIf="back"></ion-back-button>
+        </ion-buttons>
+
+
+        <ion-buttons slot="start">
+            <ion-back-button text="" icon="add"></ion-back-button>
+        </ion-buttons>
+        <ion-buttons slot="end">
+            <ion-button (click)="search()" class="cart-button" *ngIf="cart && searchShow">
+                <ion-icon slot="start" name="search" mode="ios"></ion-icon>
+            </ion-button>
+            <ion-button (click)="openCart()" class="cart-button" *ngIf="cart && can_add_to_cart">
+                <!-- <ion-icon slot="start" name="cart" mode="ios"></ion-icon>
+                 -->
+                <app-icon name="shoopcart" [no_margin]="true"></app-icon>
+                <ion-badge color="gold">{{(cart_items$ | async)?.length}}</ion-badge>
+            </ion-button>
+
+
+            <ion-button (click)="shareIt()" class="cart-button" *ngIf="share" hidden>
+                <ion-icon slot="start" name="share-social-outline" mode="ios"></ion-icon>
+
+            </ion-button>
+
+            <ion-button (click)="removeFromFav()" class="cart-button" *ngIf="fav && (in_fav|async)?.length">
+                <ion-icon slot="start" name="heart" color="danger" mode="ios"></ion-icon>
+                <!-- <ion-icon slot="start" name="heart-outline" mode="ios" *ngIf="!(in_fav|async)?.length"></ion-icon> -->
+
+            </ion-button>
+            <ion-button (click)="addToFav()" class="cart-button" *ngIf="fav && !(in_fav|async)?.length">
+
+                <ion-icon slot="start" name="heart-outline" mode="ios"></ion-icon>
+
+            </ion-button>
+        </ion-buttons>
+        <ion-title>{{title}}</ion-title>
+
+    </ion-toolbar>
+    <ng-content></ng-content>
+</ion-header>

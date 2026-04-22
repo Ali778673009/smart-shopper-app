@@ -1,0 +1,107 @@
+<app-toolbar [title]="'البحث'" [back]="back" [search]="false">
+</app-toolbar>
+
+<ion-content color="body">
+    <ion-toolbar color="header" class="search-header">
+        <form (ngSubmit)="searchNow($event)">
+            <ion-searchbar name="keyword" placeholder="إبحث" value="" [(ngModel)]="keyword"></ion-searchbar>
+        </form>
+    </ion-toolbar>
+    <!-- <ion-grid no-padding>
+        <ion-row>
+            <ion-col>
+                <ion-button class="ion-no-padding" expand="full" fill="solid" color="gold" (click)="selectMainCat()">
+                    <ion-icon slot="end" name="arrow-down-outline"></ion-icon>
+                    ص/رئيسي</ion-button>
+            </ion-col>
+            <ion-col>
+                <ion-button class="ion-no-padding" expand="full" fill="solid" color="gold">
+                    <ion-icon slot="end" name="arrow-down-outline"></ion-icon>
+                    ص/فرعي</ion-button>
+            </ion-col>
+            <ion-col>
+                <ion-button class="ion-no-padding" expand="full" fill="solid" color="gold">
+                    <ion-icon slot="end" name="arrow-down-outline"></ion-icon>
+                    ص/المنتج</ion-button>
+            </ion-col>
+        </ion-row>
+    </ion-grid> -->
+
+    <ion-list class="ion-no-padding">
+        <ion-list-header color="gold">
+            <ion-label>التصنيفات</ion-label>
+            <!-- <ion-button>تفريغ</ion-button> -->
+        </ion-list-header>
+        <ion-item (click)="selectMainCat()">
+            <ion-label>
+                <h2>
+                    التصنيف الرئيسي
+                </h2>
+                <p *ngIf="!mainCat">
+                    الكل
+                </p>
+
+                <p *ngIf="mainCat">
+                    {{mainCat.title}}
+                </p>
+
+
+            </ion-label>
+        </ion-item>
+        <ion-item [disabled]="!mainCat" (click)="selectSubCat()">
+            <ion-label>
+                <h2>
+                    التصنيف الفرعي
+                </h2>
+                <p *ngIf="!subCat">
+                    الكل
+                </p>
+
+                <p *ngIf="subCat">
+                    {{subCat.title}}
+                </p>
+            </ion-label>
+        </ion-item>
+        <ion-item [disabled]="!subCat" (click)="selectProductCat()">
+            <ion-label>
+                <h2>
+                    تصنيف المنتج
+                </h2>
+                <p *ngIf="!productCat">
+                    الكل
+                </p>
+
+                <p *ngIf="productCat">
+                    {{productCat.title}}
+                </p>
+            </ion-label>
+        </ion-item>
+    </ion-list>
+    <ion-list class="ion-no-padding">
+        <ion-list-header color="gold">
+            <ion-label>الترتيب</ion-label>
+            <!-- <ion-button>تفريغ</ion-button> -->
+        </ion-list-header>
+        <ion-item (click)="selectSortedBy()">
+            <ion-label>
+                <h2>
+                    الترتيب بحسب
+                </h2>
+                <p *ngIf="!sortBy">
+                    لايوجد ترتيب
+                </p>
+
+                <p *ngIf="sortBy">
+                    {{sortBy.title}}
+                </p>
+
+            </ion-label>
+        </ion-item>
+
+
+    </ion-list>
+    <ion-button expand="full" fill="solid" color="secondary" size="large" (click)="searchResult()">بحث</ion-button>
+
+
+</ion-content>
+<app-footer></app-footer>

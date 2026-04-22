@@ -1,0 +1,25 @@
+ion-searchbar {
+    --box-shadow: none !important;
+    // display: none;
+}
+
+.cart-button {
+    position: relative;
+    ion-icon {
+        font-size: 1.7rem;
+    }
+    ion-badge {
+        position: absolute;
+        font-size: 0.5rem;
+        top: 0px;
+        right: -5px;
+    }
+}
+
+ion-content ion-toolbar {
+    --background: transparent;
+}
+
+.prim-toolbar {
+    --min-height: 55px !important;
+}

@@ -1,0 +1,86 @@
+<app-toolbar title="حسابي">
+</app-toolbar>
+
+<ion-content color="body">
+    <div class="ion-padding">
+        <div class="ion-center" *ngIf="current_user" (click)="addImage()">
+            <app-avatar [src]="current_user.avatar" style="display: block;margin: auto;"></app-avatar>
+
+        </div>
+
+        <form [formGroup]="profileForm" (ngSubmit)="updateProfile(profileForm.value)">
+            <div class="ion-padding">
+                <h2 class="ion-no-margin"> البيانات الشخصية</h2>
+
+                <div class="form-group">
+                    <div class="icon-wraper">
+                        <ion-icon name="person-circle-outline" color="gold"></ion-icon>
+                    </div>
+                    <div>
+                        <ion-input formControlName="name" type="text" placeholder="الإسم الكامل"></ion-input>
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <div class="icon-wraper">
+                        <ion-icon name="call-outline" color="gold"></ion-icon>
+                    </div>
+                    <div>
+                        <ion-input disabled formControlName="mobile" type="text" placeholder="رقم الهاتف"></ion-input>
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <div class="icon-wraper">
+                        <ion-icon name="mail-outline" color="gold"></ion-icon>
+                    </div>
+                    <div>
+                        <ion-input formControlName="email" type="text" placeholder="البريد الإلكتروني"></ion-input>
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <div class="icon-wraper">
+                        <ion-icon name="map-outline" color="gold"></ion-icon>
+                    </div>
+                    <div>
+                        <ion-input formControlName="address" type="text" placeholder="العنوان"></ion-input>
+                    </div>
+                </div>
+                <input type="hidden" formControlName="avatar">
+
+                <h2 class=""> تغيير كلمة المرور </h2>
+                <div class="form-group">
+                    <div class="icon-wraper">
+                        <ion-icon name="lock-closed-outline" color="gold"></ion-icon>
+                        <!-- <ion-icon name="lock-closed-outline"></ion-icon> -->
+                    </div>
+                    <div>
+                        <ion-input type="text" placeholder="كلمة المرور"></ion-input>
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <div class="icon-wraper">
+                        <ion-icon name="lock-closed-outline" color="gold"></ion-icon>
+                        <!-- <ion-icon name="lock-closed-outline"></ion-icon> -->
+                    </div>
+                    <div>
+                        <ion-input type="text" placeholder="أعد كتابة كلمة المرور"></ion-input>
+                    </div>
+                </div>
+
+
+                <ion-button type="submit" fill="solid" size="large" expand="full" color="secondary" style="margin-top: 30px;">
+                    تعديل
+                </ion-button>
+            </div>
+
+
+        </form>
+    </div>
+</ion-content>

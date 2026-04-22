@@ -1,0 +1,31 @@
+<ion-header>
+    <ion-toolbar>
+        <ion-buttons slot="start">
+            <ion-button>
+                <ion-icon slot="start" name="map"></ion-icon>
+            </ion-button>
+        </ion-buttons>
+        <ion-title>حدد موقعك</ion-title>
+        <ion-buttons slot="end">
+            <ion-button (click)="close()">
+                <ion-icon slot="start" name="close"></ion-icon>
+                إغلاق
+            </ion-button>
+        </ion-buttons>
+    </ion-toolbar>
+</ion-header>
+<ion-content color="body">
+    <ion-list *ngIf="areas">
+        <ion-item *ngFor="let area of areas.data" (click)="selectArea(area)">
+            <ion-label>
+                <h2>
+
+                    {{area.title}}
+                </h2>
+                <p>رقم هاتف المندوب : {{area.mobile}}</p>
+            </ion-label>
+
+
+        </ion-item>
+    </ion-list>
+</ion-content>

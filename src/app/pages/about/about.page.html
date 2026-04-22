@@ -1,0 +1,43 @@
+<app-toolbar [title]="site_name" [cart]="false"></app-toolbar>
+
+<ion-content color="body" *ngIf="settings">
+    <div class="logo-container text-center">
+        <img src="../../../assets/imgs/about-logo.png" alt="" style="max-width: 50%;margin:auto">
+    </div>
+    <div class="ion-padding">
+        <h1>
+            {{site_name}}
+        </h1>
+        <p>
+            {{description}}
+        </p>
+
+        <br>
+        <h1>للتواصل</h1>
+        <ion-item color="body">
+            <ion-icon name="mail-outline" slot="start"></ion-icon>
+            <ion-label>{{ settings.email }}</ion-label>
+        </ion-item>
+        <ion-item color="body">
+            <ion-icon name="map-outline" slot="start"></ion-icon>
+            <ion-label>{{ settings.address }}</ion-label>
+        </ion-item>
+        <ion-item color="body">
+            <ion-icon name="call-outline" slot="start"></ion-icon>
+            <ion-label>{{ settings.mobile }}</ion-label>
+        </ion-item>
+        <ion-item color="body">
+            <ion-icon name="call-outline" slot="start"></ion-icon>
+            <ion-label>{{ settings.phone }}</ion-label>
+        </ion-item>
+        <ion-item color="body" *ngIf="settings.facebook">
+            <ion-icon name="logo-facebook" slot="start"></ion-icon>
+            <ion-label>{{ settings.facebook }}</ion-label>
+        </ion-item>
+        <ion-item color="body">
+            <ion-icon name="logo-whatsapp" slot="start"></ion-icon>
+            <ion-label>{{ settings.whatsap }}</ion-label>
+        </ion-item>
+    </div>
+
+</ion-content>

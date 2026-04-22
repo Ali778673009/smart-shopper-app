@@ -1,0 +1,7 @@
+<app-toolbar [title]="'التغطية'"></app-toolbar>
+
+<ion-content>
+    <agm-map [latitude]="areas[0]?areas[0].lat:0" [longitude]="areas[0]?areas[0].lat:0" [hidden]="!areas.length" (mapReady)="getMap($event)">
+        <agm-marker [latitude]="area.lat" [longitude]="area.lng" *ngFor="let area of areas" (markerClick)="postionClick(area)"></agm-marker>
+    </agm-map>
+</ion-content>

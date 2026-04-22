@@ -1,0 +1,104 @@
+<ion-header class="header-background">
+
+    <ion-toolbar color="header">
+        <div>
+            <ion-back-button></ion-back-button>
+            <!-- <ion-buttons slot="end">
+                <ion-button (click)="close()">
+                    <ion-icon slot="start" name="close"></ion-icon>
+
+                </ion-button>
+            </ion-buttons> -->
+
+        </div>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content color="body">
+    <form [formGroup]="registerForm" (ngSubmit)="register(registerForm.value)">
+        <input type="hidden" formControlName="firebase_token">
+        <input type="hidden" formControlName="ip_service">
+        <input type="hidden" formControlName="area_id">
+        <div class="ion-padding">
+            <h2 class="ion-no-margin">تسجيل مستخدم جديد</h2>
+
+            <div class="form-group">
+                <div class="icon-wraper">
+                    <ion-icon name="person-circle-outline" color="gold"></ion-icon>
+                </div>
+                <div>
+                    <ion-input type="text" formControlName="full_name" placeholder="الإسم الكامل"></ion-input>
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                <div class="icon-wraper">
+                    <ion-icon name="person-circle-outline" color="gold"></ion-icon>
+                </div>
+                <div>
+                    <ion-input type="text" formControlName="username" placeholder="إسم المستخدم"></ion-input>
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                <div class="icon-wraper">
+                    <ion-icon name="call-outline" color="gold"></ion-icon>
+                </div>
+                <div>
+                    <ion-input type="text" formControlName="mobile" placeholder="رقم الهاتف"></ion-input>
+                </div>
+            </div>
+
+
+
+            <div class="form-group">
+                <div class="icon-wraper">
+                    <ion-icon name="lock-closed-outline" color="gold"></ion-icon>
+                    <!-- <ion-icon name="lock-closed-outline"></ion-icon> -->
+                </div>
+                <div>
+                    <ion-input type="password" formControlName="password" placeholder="كلمة المرور"></ion-input>
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                <div class="icon-wraper">
+                    <ion-icon name="lock-closed-outline" color="gold"></ion-icon>
+                    <!-- <ion-icon name="lock-closed-outline"></ion-icon> -->
+                </div>
+                <div>
+                    <ion-input type="password" formControlName="confirm_password" placeholder="أعد كتابة كلمة المرور"></ion-input>
+                </div>
+            </div>
+            <ion-button *ngIf="!selectedArea" fill="outline" expand="full" shape="round" color="secondary" style="margin-top: 30px;" type="button" (click)="openAreaModal()">
+                حدد موقعك
+            </ion-button>
+            <ion-item *ngIf="selectedArea" (click)="openAreaModal()">
+                <ion-label>
+                    <p>المنطقة</p>
+                    <h2>{{selectedArea.title}}</h2>
+                    <p>رقم هاتف المندوب {{selectedArea.mobile}}</p>
+                    <p>إضغط لتغيير المنطقة</p>
+
+                </ion-label>
+            </ion-item>
+
+            <div style="margin-top: 15px;">
+                <ion-checkbox checked="true" style="margin-top: 4px;position: relative;" formControlName="accept"></ion-checkbox>
+                <ion-label style="margin-inline-start: 10px;">أوافق على جميع
+                    <ion-button fill="clear" class="ion-no-padding" style="position: relative;top:-5px" (click)="goToCondations()">الشروط والاحكام</ion-button>
+
+                </ion-label>
+            </div>
+
+            <ion-button [disabled]="registerForm.invalid" type="submit" fill="solid" size="large" expand="full" color="secondary" style="margin-top: 30px;">
+                التسجيل الان
+            </ion-button>
+        </div>
+
+
+    </form>
+</ion-content>

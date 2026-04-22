@@ -1,0 +1,11 @@
+<ion-grid no-padding style="margin-top: -17px;" *ngIf="cats">
+    <ion-segment (ionChange)="segmentChanged($event.detail.value.id);" scrollable style="height: 100px;">
+        <ion-segment-button value="all" class="all">
+            <ion-button class="ion-no-margin" [fill]="currentSegment==='all'?'solid':'clear'" shape="round" size="small" color="danger" (click)="segmentChanged('all')">الكل</ion-button>
+        </ion-segment-button>
+        <ion-segment-button *ngFor='let item of cats.data' [value]="item">
+            <ion-button [fill]="currentSegment===item.id?'solid':'clear'" class="ion-no-margin" fill="clear" shape="round" size="small" color="danger" (click)="segmentChanged(item.id)">{{item.title}}</ion-button>
+        </ion-segment-button>
+
+    </ion-segment>
+</ion-grid>

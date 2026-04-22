@@ -1,0 +1,23 @@
+<app-toolbar [title]="title" [back]="back"></app-toolbar>
+<ion-content color="body">
+    <app-item-loading cols="6" *ngIf="loading"></app-item-loading>
+    <app-internet-connection *ngIf="error"></app-internet-connection>
+    <ion-grid fixed *ngIf="!loading && !error && subSections">
+        <ion-row *ngIf="subSections.data.length">
+            <!-- <ion-col size="12">
+              <app-product src="../../assets/imgs/pro-2.jpg"></app-product>
+          </ion-col> -->
+            <ion-col size="12" *ngFor="let item of subSections.data">
+                <app-product [src]="item.image" [title]="item.title" [id]="item.id" (clicked)="goToSub2Section($event , item)"></app-product>
+            </ion-col>
+        </ion-row>
+        <ion-row *ngIf="!subSections.data.length">
+            <ion-col size="12">
+                <app-no-data></app-no-data>
+            </ion-col>
+        </ion-row>
+    </ion-grid>
+
+
+</ion-content>
+<app-footer> </app-footer>

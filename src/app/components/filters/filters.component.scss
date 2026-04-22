@@ -1,0 +1,13 @@
+:root {
+    --margin-start: 0px;
+}
+
+ion-segment-button {
+    min-width: auto !important;
+    margin-right: -23px;
+    max-height: 76px;
+}
+
+ion-segment-button.all {
+    margin-right: 0 !important;
+}

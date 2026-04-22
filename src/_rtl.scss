@@ -1,0 +1,13 @@
+html[dir=rtl] {
+    body {
+        // background-color: red !important;
+        // display: none;
+    }
+    ion-title {
+        position: relative;
+        top: -4px;
+        padding-inline-start: 0px;
+        padding-inline-end: 20px;
+        font-weight: 600;
+    }
+}
